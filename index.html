@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Interactive Element Grid</title>
+    <style>
+        /* --- THE LOOK (CSS) --- */
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        p { margin-bottom: 30px; color: #94a3b8; }
+
+        /* The Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 120px); /* 4 columns wide */
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* The Individual Tiles */
+        .element-card {
+            background-color: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease; /* This makes the hover smooth */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover Effects */
+        .element-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(56, 189, 248, 0.3);
+            background-color: #0f172a;
+        }
+
+        .symbol {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .name {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* The "Secret" Info that appears on hover */
+        .info-overlay {
+            position: absolute;
+            bottom: -100%; /* Hidden at first */
+            left: 0;
+            width: 100%;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 5px 0;
+            font-size: 0.7rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .element-card:hover .info-overlay {
+            bottom: 0; /* Slides up on hover */
+        }
+
+        /* Color Coding by Category */
+        .gas { border-left: 5px solid #facc15; }
+        .metal { border-left: 5px solid #f87171; }
+        .liquid { border-left: 5px solid #60a5fa; }
+
+    </style>
+</head>
+<body>
+
+    <h1>Elemental Discovery</h1>
+    <p>Hover over an element to reveal its properties</p>
+
+    <div class="grid-container">
+        
+        <div class="element-card gas">
+            <span class="symbol">H</span>
+            <span class="name">Hydrogen</span>
+            <div class="info-overlay">Atomic Mass: 1.008</div>
+        </div>
+
+        <div class="element-card gas">
+            <span class="symbol">He</span>
+            <span class="name">Helium</span>
+            <div class="info-overlay">Noble Gas</div>
+        </div>
+
+        <div class="element-card metal">
+            <span class="symbol">Li</span>
+            <span class="name">Lithium</span>
+            <div class="info-overlay">Alkali Metal</div>
+        </div>
+
+        <div class="element-card">
+            <span class="symbol">C</span>
+            <span class="name">Carbon</span>
+            <div class="info-overlay">Basis of Life</div>
+        </div>
+
+        <div class="element-card gas">
+            <span class="symbol">N</span>
+            <span class="name">Nitrogen</span>
+            <div class="info-overlay">78% of Air</div>
+        </div>
+
+        <div class="element-card gas">
+            <span class="symbol">O</span>
+            <span class="name">Oxygen</span>
+            <div class="info-overlay">Vital for Life</div>
+        </div>
+
+        <div class="element-card metal">
+            <span class="symbol">Fe</span>
+            <span class="name">Iron</span>
+            <div class="info-overlay">Strong Metal</div>
+        </div>
+
+        <div class="element-card metal">
+            <span class="symbol">Au</span>
+            <span class="name">Gold</span>
+            <div class="info-overlay">Precious Metal</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
